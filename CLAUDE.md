@@ -22,6 +22,9 @@ Decided requirements (see README for user-facing detail):
   person's. The plugin and the resolver read the file themselves: Mayoi takes no plugin setting from a folder and
   reads no settings of SSH folders. `enabled` is Mayoi's and not usable. Never write that file, never ask. Off: idle
   server, nothing stored or asked, commands say why. Plugins built on this one reuse `activeMode`, `off`, `onlyIn`.
+- Keys (decided 2026-12-26): Mayoi gives a key that several plugins bind to one of them whatever the folder, so a
+  command not for the folder is handed to the one it is for (`plugin/handoff.mjs`; a plugin can run another's command
+  with `commands.run`). The plugin handed one never hands it on.
 - Install hint `npm install -g intelephense`. No bundling, no auto-install.
 - Settings: `path`, `args`, `licenceKey` (initializationOptions), `maxFileSize` (MB, default 5), `phpVersion`,
   `useGitignore`, `excludes`, `storagePath`, `autoExcludeCache`, `maxMemory`. Server settings go through the

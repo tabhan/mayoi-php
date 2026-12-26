@@ -45,3 +45,28 @@ test("off: the commands say why and nothing is noted", { skip: canRun ? false : 
   assert.equal(mayoi.storageWrites, 0);
   assert.match(mayoi.notes.join(), /plugins\.tabhan-php\.active/);
 });
+
+test("Open File's key: handed to the plugin the folder is for, taken only by one it is for, never handed on", { skip: canRun ? false : "this node cannot run .ts files" }, async () => {
+  const { commands } = await import("./mayoi.mjs");
+  const got = [];
+  const other = commands.register("tabhan-other.openFile", (arg) => { got.push(arg); return true; });
+  try {
+    const root = fixtureRepo();
+    choose(root, "off");
+    mayoi.reset(root);
+    await mayoi.run("tabhan-php.openFile");
+    assert.deepEqual(got, ["handoff"]);
+    assert.equal(mayoi.picks.length + mayoi.notes.length, 0);
+    assert.equal(await mayoi.run("tabhan-php.openFile", "handoff"), false);
+    assert.deepEqual(got, ["handoff"]);
+    choose(root, "automatic");
+    mayoi.answers.push(() => undefined);
+    assert.equal(await mayoi.run("tabhan-php.openFile", "handoff"), true);
+    assert.equal(mayoi.picks.length, 1);
+  } finally { other.dispose(); }
+  const root = fixtureRepo();
+  choose(root, "off");
+  mayoi.reset(root);
+  await mayoi.run("tabhan-php.openFile");
+  assert.match(mayoi.notes.join(), /is off in this folder/);
+});
