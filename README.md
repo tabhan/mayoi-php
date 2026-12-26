@@ -48,7 +48,7 @@ its `.mayoi/settings.json` (`"on"` or `"off"`):
 { "plugins": { "tabhan-php": { "active": "off" } } }
 ```
 
-Off means no language server, nothing asked or stored, and the commands say why. The commands follow a change at once;
+A command that is not for the folder only says why. A project may be in a subfolder (two deep at most). Off means no language server, nothing asked or stored, and the commands say why. The commands follow a change at once;
 restart the language servers (**Plugins → Show Language Servers**) or reopen the folder for them to follow it. The
 plugin reads this file itself, in SSH folders too. The same setting in your own settings applies to every folder
 that chooses nothing.
