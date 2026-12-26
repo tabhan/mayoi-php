@@ -18,6 +18,10 @@ Decided requirements (see README for user-facing detail):
   `onStartup`: other projects get no prompts and no files. Commands start the plugin by themselves; the language
   server starts with a PHP file whatever the activation is. `onlyIn` (`plugin/main.ts`) narrows where it acts
   unasked, for plugins built on this one.
+- Setting `active` (`automatic`, `on`, `off`; decided 2026-12-26): the folder's `.mayoi/settings.json` first, then the
+  person's. The plugin and the resolver read the file themselves: Mayoi takes no plugin setting from a folder and
+  reads no settings of SSH folders. `enabled` is Mayoi's and not usable. Never write that file, never ask. Off: idle
+  server, nothing stored or asked, commands say why. Plugins built on this one reuse `activeMode`, `off`, `onlyIn`.
 - Install hint `npm install -g intelephense`. No bundling, no auto-install.
 - Settings: `path`, `args`, `licenceKey` (initializationOptions), `maxFileSize` (MB, default 5), `phpVersion`,
   `useGitignore`, `excludes`, `storagePath`, `autoExcludeCache`, `maxMemory`. Server settings go through the

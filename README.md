@@ -39,6 +39,20 @@ that list), or reopen the folder: a plugin cannot restart a language server itse
 
 Mayoi itself also shows `npm install -g intelephense` when you open a PHP file and the program is missing.
 
+## Turning it on or off for a folder
+
+By default (`automatic`) the plugin decides by itself and needs no file. To override it for one folder, put this in
+its `.mayoi/settings.json` (`"on"` or `"off"`):
+
+```json
+{ "plugins": { "tabhan-php": { "active": "off" } } }
+```
+
+Off means no language server, nothing asked or stored, and the commands say why. The commands follow a change at once;
+restart the language servers (**Plugins → Show Language Servers**) or reopen the folder for them to follow it. The
+plugin reads this file itself, in SSH folders too. The same setting in your own settings applies to every folder
+that chooses nothing.
+
 ## Install
 
 ```sh
