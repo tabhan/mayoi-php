@@ -126,7 +126,7 @@ export async function refused(root: string, what: string) {
   await window.notify(what + " needs " + need + ".");
   return true;
 }
-async function off(root: string, what: string) {
+export async function off(root: string, what: string) {
   if ((await activeMode(root)) !== "off") return false;
   await window.notify(what + " is off in this folder: the setting plugins." + PREFIX + ".active is \"off\".");
   return true;
