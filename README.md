@@ -12,7 +12,7 @@ setup, and Mayoi drops the `use` statements completions carry. It may start work
 
 ## Prerequisites
 
-Mayoi 0.23.0 or later. The PHP file icon needs a Mayoi release after 0.23.6; older versions ignore it.
+Mayoi 0.23.0 or later.
 
 Install these on **every machine where you open PHP folders**: your own machine, and each SSH host you open
 folders on. Intelephense runs where the files are.
@@ -130,14 +130,6 @@ and otherwise defaults to `vendor`. Intelephense's default excludes stay in plac
 
 The excludes are worked out when the server starts. After you change `.gitignore`, restart the server from
 **Plugins → Show Language Servers**.
-
-## PHP file icon
-
-Mayoi's built-in file icons have none for PHP. The plugin brings a file icon theme, **Mayoi + PHP**, that gives
-`.php` files a purple code icon and leaves every other file and folder with Mayoi's own icons. Choose it under
-**View → Theme → File Icon Theme**. This needs a Mayoi release after 0.23.6, the first with plugin icon themes;
-older versions ignore the theme. Only one icon theme is active at a time, so with another theme (such as
-Material Icon Theme) you get that theme's PHP icon instead.
 
 ## How indexing works
 
