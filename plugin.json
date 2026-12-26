@@ -5,7 +5,8 @@
   "description": "Go to Definition, hover, completion, references, diagnostics, symbols and formatting in PHP files, with Intelephense",
   "main": "plugin/main.ts",
   "activation": [
-    "onStartup"
+    "onLanguage:php",
+    "workspaceContains:composer.json"
   ],
   "contributes": {
     "commands": [

@@ -30,7 +30,9 @@ that list), or reopen the folder: a plugin cannot restart a language server itse
 - The notification is a toast that goes away after 20 seconds. If you did not answer it, it comes back the next time
   you open the folder in a new Mayoi session, three times in all for the same missing program. **Install Missing
   Language Servers** in the command palette checks again at any time.
-- A folder without `composer.json` in which you open no PHP file is never checked.
+- The plugin starts only for a folder with a `composer.json` (at any depth, not in ignored folders such as
+  `vendor`), when you open a PHP file, or when you run one of its commands. A folder with none of these is never
+  checked, and nothing is stored in it.
 - With the `path` setting naming another program or path, the plugin checks that one and only reports it missing;
   it never installs over your own choice.
 - Without npm on that machine, the notification shows the command to run instead.

@@ -21,6 +21,10 @@ test("manifest declares the PHP server with resolve and install hint", () => {
   for (const a of s.resolve.args) assert.ok(!a.includes("${"), "Mayoi would substitute ${...}");
 });
 
+test("the plugin starts for a PHP file or a Composer project, not with Mayoi", () => {
+  assert.deepEqual(manifest.activation, ["onLanguage:php", "workspaceContains:composer.json"]);
+});
+
 test("settings have valid types and defaults", () => {
   const types = { string: "string", number: "number", boolean: "boolean", array: "object" };
   for (const [k, v] of Object.entries(manifest.contributes.settings)) {

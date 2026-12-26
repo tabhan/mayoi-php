@@ -14,6 +14,10 @@ Decided requirements (see README for user-facing detail):
 - Windows (local folders): the plugin's own scripts go through `plugin/node.mjs` `createRunner`: `sh` first, and when
   `process.run` cannot start it, `node -e` (PATH, then nvm-windows / installer folders found with `cmd /c echo
   %VAR%`); the listing has a node twin (`LIST_NODE`). Keep both in step; `test/windows.test.mjs` compares them.
+- Activation (decided 2026-12-26): `onLanguage:php` and `workspaceContains:composer.json` (any depth), never
+  `onStartup`: other projects get no prompts and no files. Commands start the plugin by themselves; the language
+  server starts with a PHP file whatever the activation is. `onlyIn` (`plugin/main.ts`) narrows where it acts
+  unasked, for plugins built on this one.
 - Install hint `npm install -g intelephense`. No bundling, no auto-install.
 - Settings: `path`, `args`, `licenceKey` (initializationOptions), `maxFileSize` (MB, default 5), `phpVersion`,
   `useGitignore`, `excludes`, `storagePath`, `autoExcludeCache`, `maxMemory`. Server settings go through the
